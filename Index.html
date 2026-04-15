@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GIOVANE👤| Calculadora Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Imagem de fundo - PAPEL DE PAREDE PRINCIPAL */
+        body {
+            background: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?q=80&w=1887&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Overlay escuro para melhor contraste e legibilidade */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fundo animado com gradientes móveis (sobreposto à imagem) */
+        body::after {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: conic-gradient(from 0deg at 50% 50%, 
+                rgba(0, 184, 148, 0.08), 
+                rgba(108, 92, 231, 0.08), 
+                rgba(232, 65, 24, 0.05), 
+                rgba(0, 184, 148, 0.08));
+            animation: rotateBackground 28s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes rotateBackground {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Efeito de partículas flutuantes */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.05) 2px, transparent 2px),
+                              radial-gradient(circle at 75% 85%, rgba(255,255,255,0.03) 1px, transparent 2px);
+            background-size: 50px 50px, 80px 80px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatParticles 20s infinite alternate;
+        }
+
+        @keyframes floatParticles {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 100px 60px, -40px 80px; }
+        }
+
+        .container {
+            background: rgba(18, 22, 35, 0.82);
+            backdrop-filter: blur(15px);
+            border-radius: 48px;
+            padding: 24px 22px 28px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 0 20px rgba(0, 184, 148, 0.3);
+            width: 380px;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .container:hover {
+            box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 184, 148, 0.5) inset;
+            transform: translateY(-3px);
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #E0E7FF, #A5F0E0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        h1::after {
+            content: "📟";
+            font-size: 1.6rem;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+            color: #f1c40f;
+        }
+
+        #clock {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 400;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 12px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 18px;
+            letter-spacing: 1.5px;
+            backdrop-filter: blur(4px);
+            color: #c0e0ff;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .clock-wrapper {
+            text-align: center;
+        }
+
+        #display {
+            width: 100%;
+            height: 85px;
+            font-size: 2.6rem;
+            font-weight: 500;
+            text-align: right;
+            padding: 15px 18px;
+            border-radius: 32px;
+            border: none;
+            background: rgba(10, 14, 23, 0.85);
+            color: #f5f9ff;
+            font-family: 'Segoe UI', 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+            box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            margin-bottom: 22px;
+            transition: all 0.2s;
+            outline: none;
+            word-break: break-all;
+        }
+
+        #display:focus {
+            background: rgba(12, 16, 28, 0.95);
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(0, 184, 148, 0.4);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 16px 0;
+            font-size: 1.4rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 28px;
+            background: rgba(30, 35, 55, 0.85);
+            backdrop-filter: blur(5px);
+            color: #eef4ff;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            font-family: inherit;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background: rgba(50, 58, 85, 0.95);
+            color: white;
+        }
+
+        .equal {
+            background: linear-gradient(145deg, #00a885, #008b6b);
+            color: white;
+            box-shadow: 0 5px 0 #005f48;
+            font-weight: 700;
+        }
+
+        .equal:hover {
+            background: linear-gradient(145deg, #00ceb0, #00a885);
+            box-shadow: 0 5px 0 #007a5e;
+        }
+
+        .clear {
+            background: linear-gradient(145deg, #d33, #b11);
+            box-shadow: 0 5px 0 #6d1a1a;
+        }
+
+        .clear:hover {
+            background: linear-gradient(145deg, #ff5a5a, #cc3333);
+        }
+
+        .operator {
+            background: rgba(255, 165, 0, 0.25);
+            color: #ffcd94;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .operator:hover {
+            background: rgba(255, 180, 40, 0.45);
+            color: #ffe0b5;
+        }
+
+        /* Botão zero ocupa duas colunas elegante */
+        .zero-btn {
+            grid-column: span 2;
+        }
+
+        /* Efeito de ripple sutil */
+        button {
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0%;
+            height: 0%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
+            pointer-events: none;
+        }
+
+        button:active::after {
+            width: 150%;
+            height: 150%;
+            opacity: 0;
+            transition: 0s;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 18px;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+            color: #b0c4de;
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                width: 100%;
+                max-width: 360px;
+                padding: 18px;
+            }
+            button {
+                padding: 14px 0;
+                font-size: 1.2rem;
+            }
+            #display {
+                font-size: 2rem;
+                height: 70px;
+                padding: 12px 16px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Camada de partículas flutuantes -->
+<div class="particles"></div>
+
+<div class="container">
+    <h1>GIOVANE CRIADO DESTE APP=🇧🇷</h1>
+    <div class="clock-wrapper">
+        <div id="clock">--:--:--</div>
+    </div>
+    <input type="text" id="display" readonly value="0" aria-label="Resultado da calculadora">
+    <div class="buttons">
+        <!-- Linha 1: Limpeza e operadores -->
+        <button onclick="clearDisplay()" class="clear">AC</button>
+        <button onclick="append('%')" class="operator">%</button>
+        <button onclick="append('/')" class="operator">÷</button>
+        <button onclick="append('*')" class="operator">×</button>
+        
+        <!-- Números e operadores -->
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('-')" class="operator">−</button>
+        
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('+')" class="operator">+</button>
+        
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="calculate()" class="equal">=</button>
+        
+        <!-- Zero estilizado e ponto -->
+        <button onclick="append('0')" class="zero-btn">0</button>
+        <button onclick="append('.')">.</button>
+    </div>
+    <footer>inteligente · precisa · suave</footer>
+</div>
+
+<script>
+    // === DOM Elements ===
+    const displayInput = document.getElementById('display');
+    
+    // Variáveis de estado para evitar erros e melhorar usabilidade
+    let currentExpression = "0";      // string da expressão visível
+    let lastResult = null;             // armazena último resultado para evitar repetições
+    
+    // Função para atualizar o display de forma segura
+    function updateDisplay(value) {
+        if (value === "" || value === undefined) {
+            displayInput.value = "0";
+            currentExpression = "0";
+        } else {
+            // Limitar tamanho para não sobrecarregar visual
+            let displayValue = value.toString();
+            if (displayValue.length > 24) {
+                displayValue = displayValue.slice(0, 22) + "..";
+            }
+            displayInput.value = displayValue;
+            currentExpression = value;
+        }
+    }
+    
+    // Inicialização
+    function initDisplay() {
+        updateDisplay("0");
+        lastResult = null;
+    }
+    
+    // Função para adicionar caracteres com validação inteligente
+    function append(value) {
+        // Se o display mostrar erro, resetar ao adicionar novo número/operador
+        if (displayInput.value === "Erro" || displayInput.value === "Infinito") {
+            if (value >= '0' && value <= '9' || value === '.' || value === '(') {
+                updateDisplay(value);
+                return;
+            } else {
+                updateDisplay("0");
+            }
+        }
+        
+        let currentVal = displayInput.value;
+        
+        // Se o último resultado foi calculado e pressionar um número ou ponto, começa nova expressão
+        if (lastResult !== null && !isNaN(parseFloat(value)) && !isOperatorSymbol(value) && value !== '.') {
+            // Começa nova expressão com o número pressionado
+            updateDisplay(value);
+            lastResult = null;
+            return;
+        }
+        
+        // Se o último resultado foi calculado e pressionar operador: usar resultado anterior como base
+        if (lastResult !== null && isOperatorSymbol(value)) {
+            let lastResStr = lastResult.toString();
+            // Evitar operador consecutivo no início da nova expressão
+            if (!isOperatorSymbol(lastResStr.slice(-1))) {
+                updateDisplay(lastResStr + value);
+                lastResult = null;
+                return;
+            }
+        }
+        
+        // Prevenir múltiplos zeros à esquerda (ex: "00" não fica)
+        if (currentVal === "0" && value === "0") {
+            return;
+        }
+        // Se o display atual é "0" e não é ponto decimal, substitui pelo número (exceto se for '.')
+        if (currentVal === "0" && value !== "." && !isOperatorSymbol(value)) {
+            updateDisplay(value);
+            return;
+        }
+        
+        // Impedir operadores consecutivos: se o último caractere já é operador e o novo também é operador
+        let lastChar = currentVal.slice(-1);
+        if (isOperatorSymbol(lastChar) && isOperatorSymbol(value) && value !== '-') {
+            // Substitui operador anterior pelo novo (exceto para menos que pode indicar negativo)
+            let newExpr = currentVal.slice(0, -1) + value;
+            updateDisplay(newExpr);
+            return;
+        }
+        
+        // Caso especial: depois de um operador, se digitar '-' pode ser número negativo
+        if (isOperatorSymbol(lastChar) && value === '-') {
+            // permite negativo sem substituir
+            updateDisplay(currentVal + value);
+            return;
+        }
+        
+        // Evitar múltiplos pontos decimais no mesmo número
+        if (value === '.') {
+            // Encontra o último número (após último operador)
+            let parts = currentVal.split(/[\+\-\*\/%]/);
+            let lastNumber = parts[parts.length - 1];
+            if (lastNumber.includes('.')) {
+                return; // já tem ponto nesse número
+            }
+        }
+        
+        // Impedir divisão por zero ou operadores no final antes do cálculo será tratado no calculate, mas boa prática evitar "0/" sem número
+        updateDisplay(currentVal + value);
+        // Ao digitar, reseta flag lastResult pois a expressão mudou
+        lastResult = null;
+    }
+    
+    // Verifica se caractere é operador matemático básico
+    function isOperatorSymbol(char) {
+        return ['+', '-', '*', '/', '%'].includes(char);
+    }
+    
+    // Função de limpeza total (AC)
+    function clearDisplay() {
+        updateDisplay("0");
+        lastResult = null;
+    }
+    
+    // Função principal de cálculo com segurança e tratamento de erros
+    function calculate() {
+        let expr = displayInput.value;
+        
+        if (expr === "Erro" || expr === "Infinito" || expr === "") {
+            clearDisplay();
+            return;
+        }
+        
+        // Prevenir cálculos vazios ou só com operadores
+        if (expr.match(/^[\+\-\*\/%]+$/)) {
+            updateDisplay("0");
+            lastResult = null;
+            return;
+        }
+        
+        // Tratamento especial: substituir '×' e '÷' por '*' e '/' para eval
+        let sanitizedExpr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+        
+        // Validação de segurança: não permitir divisão por zero explícita ou padrões perigosos
+        if (sanitizedExpr.includes('/0') && !sanitizedExpr.includes('/0.')) {
+            // Verifica se é divisão por zero literal (não '0.5' etc)
+            let regexDivZero = /\/0(?!\.|\d)/;  // /0 não seguido de ponto ou digito
+            if (regexDivZero.test(sanitizedExpr)) {
+                displayInput.value = "Erro";
+                currentExpression = "Erro";
+                lastResult = null;
+                return;
+            }
+        }
+        
+        // Tratar porcentagem de forma inteligente
+        try {
+            let processed = sanitizedExpr;
+            // Substituir porcentagem em formato simples: número% -> (número/100)
+            processed = processed.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+            
+            // Avaliar expressão com função eval segura (ambiente controlado)
+            let result = Function('"use strict";return (' + processed + ')')();
+            
+            // Validação de resultado
+            if (result === undefined || isNaN(result) || !isFinite(result)) {
+                displayInput.value = "Erro";
+                currentExpression = "Erro";
+                lastResult = null;
+                return;
+            }
+            
+            // Arredondamento para evitar decimais excessivos (12 casas máximas)
+            let roundedResult = Math.round(result * 10000000000) / 10000000000;
+            
+            // Se o resultado for inteiro, não mostra casas decimais
+            let finalDisplay = roundedResult % 1 === 0 ? roundedResult.toString() : roundedResult.toString();
+            
+            // Evitar notação científica muito longa, limitar tamanho
+            if (finalDisplay.length > 20) {
+                finalDisplay = Number(roundedResult).toPrecision(12);
+                // remover trailing zeros desnecessários
+                if (finalDisplay.includes('e')) {
+                    // mantém científico curto
+                } else {
+                    finalDisplay = parseFloat(finalDisplay).toString();
+                }
+            }
+            
+            updateDisplay(finalDisplay);
+            lastResult = parseFloat(roundedResult);  // guarda resultado para futuras operações
+        } catch (error) {
+            // Em caso de erro de sintaxe, resetar educadamente
+            displayInput.value = "Erro";
+            currentExpression = "Erro";
+            lastResult = null;
+            console.warn("Erro de cálculo:", error);
+        }
+    }
+    
+    // Função para atualizar relógio digital com estilo (hora atual)
+    function updateClock() {
+        const now = new Date();
+        let hours = now.getHours().toString().padStart(2, '0');
+        let minutes = now.getMinutes().toString().padStart(2, '0');
+        let seconds = now.getSeconds().toString().padStart(2, '0');
+        const clockElement = document.getElementById('clock');
+        if (clockElement) {
+            clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+    }
+    
+    // Adicionar suporte para teclado (extra profissional)
+    function handleKeyboard(event) {
+        const key = event.key;
+        // Prevenir comportamento padrão quando necessário
+        const validKeys = ['0','1','2','3','4','5','6','7','8','9','.','+','-','*','/','%','Enter','Escape','Backspace','Delete'];
+        if (validKeys.includes(key) || key === '÷' || key === '×') {
+            event.preventDefault();
+        }
+        
+        // Mapeamento
+        if (key >= '0' && key <= '9') {
+            append(key);
+        } else if (key === '.') {
+            append('.');
+        } else if (key === '+') {
+            append('+');
+        } else if (key === '-') {
+            append('-');
+        } else if (key === '*') {
+            append('*');
+        } else if (key === '/') {
+            append('/');
+        } else if (key === '%') {
+            append('%');
+        } else if (key === 'Enter') {
+            calculate();
+        } else if (key === 'Escape' || key === 'Delete') {
+            clearDisplay();
+        } else if (key === 'Backspace') {
+            // Deletar último caractere (avançado)
+            let current = displayInput.value;
+            if (current === "Erro" || current === "Infinito") {
+                clearDisplay();
+                return;
+            }
+            if (current.length === 1 || (current.length === 1 && current !== "0")) {
+                updateDisplay("0");
+                lastResult = null;
+            } else {
+                let newVal = current.slice(0, -1);
+                if (newVal === "" || newVal === "-") newVal = "0";
+                updateDisplay(newVal);
+                lastResult = null;
+            }
+        }
+    }
+    
+    // Prevenir avaliação automática de teclas sem controle
+    window.addEventListener('keydown', handleKeyboard);
+    
+    // Inicialização do relógio e estado
+    initDisplay();
+    updateClock();
+    setInterval(updateClock, 1000);
+    
+    // Efeito adicional: tratar quando clicar no display para "foco" mas readonly, apenas estético
+    displayInput.addEventListener('click', () => {
+        // feedback sutil, não quebra funcionalidade
+        displayInput.style.transform = 'scale(1.01)';
+        setTimeout(() => { displayInput.style.transform = ''; }, 120);
+    });
+    
+    // Tratamento de expressão muito longa por segurança extra, já feito no updateDisplay parcialmente
+    // Exportar funções globais para onclick (já definidas)
+    window.append = append;
+    window.clearDisplay = clearDisplay;
+    window.calculate = calculate;
+</script>
+</body>
+</html>
